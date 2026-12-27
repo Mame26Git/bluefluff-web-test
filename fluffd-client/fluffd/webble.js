@@ -128,12 +128,13 @@ document.addEventListener('click', async (e) => {
 			bytes = [0x23, parseInt(inputs[0]) || 0, parseInt(inputs[1]) || 0, parseInt(inputs[2]) || 0];
 			break;
 					case 'setname': {
-			const nameId = parseInt(inputs[0]) || 0;
+			const nameId = Math.min(128, Math.max(0, parseInt(inputs[0]) || 0));
 			await sendFurbyPacket([0x21, nameId]);
-			await new Promise(r => setTimeout(r, 150));
-			bytes = [0x13, 0x00, 0x21, 0x00, 0x00, nameId];
+			await new Promise(r => setTimeout(r, 300));
+			bytes = [0x13, 0x00, 33, 0, 0, nameId];
 			break;
 					}
+			
 			
 		
 		case 'nordic_packetack':
