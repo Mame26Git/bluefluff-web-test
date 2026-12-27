@@ -136,7 +136,6 @@ document.addEventListener('click', async (e) => {
 					}
 			
 		
-			break;
 		case 'nordic_packetack':
 			isNordic = true;
 			bytes = [0x09, parseInt(inputs[0]) || 0, 0x00];
