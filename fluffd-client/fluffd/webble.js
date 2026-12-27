@@ -83,3 +83,69 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 });
+document.addEventListener('click', async (e) => {
+	const sendBtn = e.target.closest('#sendbutton');
+	if (!sendBtn) return;
+
+	e.preventDefault();
+	e.stopImmediatePropagation();
+
+	const techEl = document.getElementById('commandname_technical');
+	const actionType = techEl ? techEl.textContent.trim() : '';
+
+	if (!actionType || actionType === 'none') {
+		alert('Select a command on the left first!');
+		return;
+	}
+
+	const inputs = Array.from(document.querySelectorAll('#params input, #params select')).map(el => el.value);
+	let bytes = null;
+	let isNordic = false;
+
+	switch (actionType) {
+		case 'antenna':
+			bytes = [0x14, parseInt(inputs[0]) || 0, parseInt(inputs[1]) || 0, parseInt(inputs[2]) || 0];
+			break;
+		case 'debug':
+			bytes = [0xdb];
+			break;
+		case 'lcd':
+			bytes = [0xcd, parseInt(inputs[0]) || 0];
+			break;
+		case 'action':
+			bytes = [0x13, 0x00, parseInt(inputs[0]) || 0, parseInt(inputs[1]) || 0, parseInt(inputs[2]) || 0, parseInt(inputs[3]) || 0];
+			break;
+		case 'setname':
+			bytes = [0x21, parseInt(inputs[0]) || 0];
+			break;
+		case 'custom':
+			bytes = String(inputs[0] || '').trim().split(/\s+/).map(h => parseInt(h, 16));
+			break;
+		case 'idle':
+			bytes = [0x00];
+			break;
+		case 'moodmeter':
+			bytes = [0x23, parseInt(inputs[0]) || 0, parseInt(inputs[1]) || 0, parseInt(inputs[2]) || 0];
+			break;
+		case 'nordic_custom':
+			isNordic = true;
+			bytes = String(inputs[0] || '').trim().split(/\s+/).map(h => parseInt(h, 16));
+			break;
+		case 'nordic_packetack':
+			isNordic = true;
+			bytes = [0x09, parseInt(inputs[0]) || 0, 0x00];
+			break;
+		default:
+			alert('Command "' + actionType + '" is not supported over Web Bluetooth yet.');
+			return;
+	}
+
+	if (bytes) {
+		if (isNordic) {
+			await sendNordicPacket(bytes);
+		} else {
+			await sendFurbyPacket(bytes);
+		}
+	}
+}, true);
+
