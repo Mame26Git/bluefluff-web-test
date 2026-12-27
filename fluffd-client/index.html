@@ -1,12 +1,14 @@
-<html><head>
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
 	<title>fluffd request generator</title>
-	<script src="res/jquery-3.1.1.min.js"></script>
-	<script src="scripts.js"></script>
-	<script src="fluffd/fluffaction.js"></script>
-	<script src="fluffd/webble.js"></script>
 	<link rel="stylesheet" type="text/css" href="styles.css">
 	<link rel="icon" href="res/favicon.png" type="image/png">
-	<meta charset="utf-8">
+	<script src="res/jquery-3.1.1.min.js"></script>
+	<script src="fluffd/fluffaction.js"></script>
+	<script src="webble.js"></script>
+	<script src="scripts.js"></script>
 </head>
 <body>
 	<div id="content">
@@ -16,33 +18,24 @@
 				<div id="headertext">fluffd request generator</div>
 			</div>
 
-			<div id="actions"><div class="action"><span class="actionname">Antenna Color</span></div><div class="action selected"><span class="actionname">Debug Screen</span></div><div class="action"><span class="actionname">LCD Light</span></div><div class="action"><span class="actionname">Action</span></div><div class="action"><span class="actionname">Set Name</span></div><div class="action"><span class="actionname">Custom Command</span></div><div class="action"><span class="actionname">Set Idle</span></div><div class="action"><span class="actionname">Set Moodmeter</span></div><div class="action"><span class="actionname">Custom Nordic</span></div><div class="action"><span class="actionname">Set Nordic Packet ACK</span></div><div class="action"><span class="actionname">Delete DLC</span></div><div class="action"><span class="actionname">Flash DLC file</span></div><div class="action"><span class="actionname">Load DLC</span></div><div class="action"><span class="actionname">Activate DLC</span></div><div class="action"><span class="actionname">Deactivate DLC</span></div><div class="action"><span class="actionname">Preprogrammed Actions</span></div></div>
-
-			<div id="fluffd_container">
-				<div id="fluffd">
-					<button id="ble_connect_btn" style="flex: 1 padding: 8px; cursor: pointer; font-weight: bold;">
+			<div id="fluffd_container" style="position: relative; background: #222; border-bottom: 1px solid #444;">
+				<div id="fluffd" style="display: flex; align-items: center; gap: 8px; padding: 8px;">
+					<button id="ble_connect_btn" style="flex: 1; padding: 8px; cursor: pointer; font-weight: bold;">
 						Connect Furby
 					</button>
-					<span id="ble_status" style="font-size: 12px;">Disconnected</span>
+					<span id="ble_status" style="font-size: 12px; color: #fff;">Disconnected</span>
 				</div>
 			</div>
-				</div>
-			</div>
+
+			<div id="actions"></div>
 		</div>
 
 		<div id="mainpanel">
-			<div id="commandname">
-				<span id="commandname_readable">Debug Screen</span>
-				<span id="commandname_delimiter">•</span>
-				<span id="commandname_technical">debug</span>
-			</div>
-			<div id="command_desc">Cycle through LCD eye debug menus</div>
-			<div id="params"></div>
-			<div id="buttons"></div>
-			<div id="noparams" style="">No parameters!</div>
-			<div id="sendbutton">Send</div>
+			<div id="commandname"></div>
+			<div id="description"></div>
+			<div id="parameters"></div>
+			<div id="output"></div>
 		</div>
 	</div>
-
-
-</body></html>
+</body>
+</html>
