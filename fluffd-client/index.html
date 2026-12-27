@@ -3,6 +3,7 @@
 	<script src="res/jquery-3.1.1.min.js"></script>
 	<script src="scripts.js"></script>
 	<script src="fluffd/fluffaction.js"></script>
+	<script src="fluffd/webble.js"></script>
 	<link rel="stylesheet" type="text/css" href="styles.css">
 	<link rel="icon" href="res/favicon.png" type="image/png">
 	<meta charset="utf-8">
@@ -19,8 +20,12 @@
 
 			<div id="fluffd_container">
 				<div id="fluffd">
-					<input type="text" id="fluffd_url" value="http://localhost:3872" placeholder="fluffd server URL">
-					<div id="fluffd_refresh">↻</div>
+					<button id="ble_connect_btn" style="flex: 1 padding: 8px; cursor: pointer; font-weight: bold;">
+						Connect Furby
+					</button>
+					<span id="ble_status" style="font-size: 12px;">Disconnected</span>
+				</div>
+			</div>
 				</div>
 			</div>
 		</div>
