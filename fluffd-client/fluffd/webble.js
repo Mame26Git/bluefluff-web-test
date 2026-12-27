@@ -127,9 +127,15 @@ document.addEventListener('click', async (e) => {
 		case 'moodmeter':
 			bytes = [0x23, parseInt(inputs[0]) || 0, parseInt(inputs[1]) || 0, parseInt(inputs[2]) || 0];
 			break;
-		case 'nordic_custom':
-			isNordic = true;
-			bytes = String(inputs[0] || '').trim().split(/\s+/).map(h => parseInt(h, 16));
+					case 'setname': {
+			const nameId = parseInt(inputs[0]) || 0;
+			await sendFurbyPacket([0x21, nameId]);
+			await new Promise(r => setTimeout(r, 150));
+			bytes = [0x13, 0x00, 0x21, 0x00, 0x00, nameId];
+			break;
+					}
+			
+		
 			break;
 		case 'nordic_packetack':
 			isNordic = true;
