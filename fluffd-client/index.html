@@ -1,43 +1,44 @@
-<!DOCTYPE html>
-<html>
-<head>
-	<title>fluffd request generator</title>
-	<script src="res/jquery-3.1.1.min.js"></script>
-	<script src="scripts.js"></script>
-	<link rel="stylesheet" type="text/css" href="styles.css">
+
+<!-- saved from url=(0022)http://localhost:8000/ -->
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<title>fluffd request generator web test</title>
+	<script src="./fluffd request generator_files/jquery-3.1.1.min.js.download"></script>
+	<script src="./fluffd request generator_files/scripts.js.download"></script>
+	<link rel="stylesheet" type="text/css" href="./fluffd request generator_files/styles.css">
 	<link rel="icon" href="res/favicon.png" type="image/png">
-	<meta charset="utf-8"/>
+	
 </head>
 <body>
 	<div id="content">
 		<div id="leftpanel">
 			<div id="header">
-				<img id="logo" src="res/logo.png" />
-				<div id="headertext">fluffd request generator</div>
+				<img id="logo" src="./fluffd request generator_files/logo.png">
+				<div id="headertext">fluffd request generator web beta test!</div>
 			</div>
 
-			<div id="actions"></div>
+			<div id="actions"><div class="action"><span class="actionname">Antenna Color</span></div><div class="action"><span class="actionname">Debug Screen</span></div><div class="action"><span class="actionname">LCD Light</span></div><div class="action"><span class="actionname">Action</span></div><div class="action"><span class="actionname">Set Name</span></div><div class="action"><span class="actionname">Custom Command</span></div><div class="action"><span class="actionname">Set Idle</span></div><div class="action selected"><span class="actionname">Set Moodmeter</span></div><div class="action"><span class="actionname">Custom Nordic</span></div><div class="action"><span class="actionname">Set Nordic Packet ACK</span></div><div class="action"><span class="actionname">Delete DLC</span></div><div class="action"><span class="actionname">Flash DLC file</span></div><div class="action"><span class="actionname">Load DLC</span></div><div class="action"><span class="actionname">Activate DLC</span></div><div class="action"><span class="actionname">Deactivate DLC</span></div><div class="action"><span class="actionname">Preprogrammed Actions</span></div></div>
 
 			<div id="fluffd_container">
 				<div id="fluffd">
-					<input type="text" id="fluffd_url" value="http://localhost:3872" placeholder="fluffd server URL">
-					<div id="fluffd_refresh">&#8635;</div>
+					<input type="text" id="fluffd_url" value="https://mame26git.github.io/3872/server.html" placeholder="fluffd server URL">
+					<div id="fluffd_refresh">↻</div>
 				</div>
 			</div>
 		</div>
 
 		<div id="mainpanel">
 			<div id="commandname">
-				<span id="commandname_readable">No command loaded</span>
-				<span id="commandname_delimiter">&#8226;</span>
-				<span id="commandname_technical">none</span>
+				<span id="commandname_readable">Set Moodmeter</span>
+				<span id="commandname_delimiter">•</span>
+				<span id="commandname_technical">moodmeter</span>
 			</div>
-			<div id="command_desc">Select a command on the left</div>
-			<div id="params"></div>
+			<div id="command_desc">Enable or disable keeping Furby quiet</div>
+			<div id="params"><div class="param"><div class="paramname"><span class="param_technical">action</span><span class="param_delimiter"> • </span><span class="param_desc">1 = set value, 0 = increase value</span></div><input type="text" class="param_value"></div><div class="param"><div class="paramname"><span class="param_technical">type</span><span class="param_delimiter"> • </span><span class="param_desc">0 = Excited, 1 = Displeased, 2 = Tired, 3 = Fullness, 4 = Wellness</span></div><input type="text" class="param_value"></div><div class="param"><div class="paramname"><span class="param_technical">value</span><span class="param_delimiter"> • </span><span class="param_desc">New value (action 1) or delta (action 0)</span></div><input type="text" class="param_value"></div></div>
 			<div id="buttons"></div>
-			<div id="noparams">No parameters!</div>
+			<div id="noparams" style="display: none;">Empty Parametres</div>
 			<div id="sendbutton">Send</div>
 		</div>
 	</div>
-</body>
-</html>
+
+
+</body></html>
