@@ -130,10 +130,11 @@ document.addEventListener('click', async (e) => {
 					case 'setname': {
 			const nameId = Math.min(128, Math.max(0, parseInt(inputs[0]) || 0));
 			await sendFurbyPacket([0x21, nameId]);
-			await new Promise(r => setTimeout(r, 300));
-			bytes = [0x13, 0x00, 33, 0, 0, nameId];
+			await new Promise(r => setTimeout(r, 200));
+			bytes = [0x13, 0x00, 0, 0, 0, 1];
 			break;
 					}
+			
 			
 			
 		
